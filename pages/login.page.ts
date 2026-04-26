@@ -26,7 +26,7 @@ export class LoginPage {
   // Use initialTimeout for first navigation to login page, and timeout for other interactions
   public async navigateToLoginPage() {
     await this.page.goto(testConfig.baseUrl, { timeout: testConfig.initialTimeout });
-    this.assertLoginPageHeader();
+    await this.assertLoginPageHeader(testConfig.initialTimeout);
   }
 
   // Navigate to bookspage directly
@@ -35,13 +35,13 @@ export class LoginPage {
   }
 
   // Assert login page header is visible
-  public async assertLoginPageHeader() {
-    await expect(this.loginPageHeading).toBeVisible({ timeout: testConfig.timeout });
+  public async assertLoginPageHeader(timeout: number = testConfig.timeout) {
+    await expect(this.loginPageHeading).toBeVisible({ timeout });
   }
 
   // Will use username and password from testConfig for valid login
   public async loginWithValidCredentials() {
-    await this.usernameField.fill(testConfig.username, { timeout: testConfig.initialTimeout });
+    await this.usernameField.fill(testConfig.username);
 
     await this.passwordField.fill(testConfig.password);
 
@@ -54,7 +54,7 @@ export class LoginPage {
     username = username === 'null' ? '' : username;
     password = password === 'null' ? '' : password;
 
-    await this.usernameField.fill(username, { timeout: testConfig.initialTimeout });
+    await this.usernameField.fill(username);
 
     await this.passwordField.fill(password);
 
